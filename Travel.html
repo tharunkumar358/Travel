@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roamify // Travel Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --sidebar-bg: #ffffff;
+            --card-bg: #ffffff;
+            --accent-color: #4f46e5; /* Indigo */
+            --accent-light: #eef2ff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --india-orange: #ff9933;
+            --india-green: #138808;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- SIDEBAR --- */
+        aside {
+            width: 260px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: var(--radius);
+            transition: all 0.3s ease;
+        }
+
+        .nav-links li.active a, .nav-links a:hover {
+            background: var(--accent-light);
+            color: var(--accent-color);
+        }
+
+        /* --- MAIN CONTENT --- */
+        main {
+            margin-left: 260px;
+            flex-1: 1;
+            width: calc(100% - 260px);
+            padding: 2rem 3rem;
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-profile img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+
+        /* --- SEARCH WIDGET --- */
+        .search-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+        }
+
+        /* Destination Scope Toggle */
+        .scope-toggle {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 30px;
+            margin-bottom: 1.5rem;
+        }
+
+        .scope-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 20px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+        }
+
+        .scope-btn.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .scope-btn.active.india-mode {
+            background: linear-gradient(135deg, var(--india-orange), var(--india-green));
+            color: white;
+        }
+
+        /* Search Form Grid */
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) 80px;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border-right: 1px solid #e2e8f0;
+            padding-right: 15px;
+        }
+
+        .input-group:last-of-type {
+            border-right: none;
+        }
+
+        .input-group label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .input-group select, .input-group input {
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: transparent;
+            padding: 5px 0;
+            cursor: pointer;
+        }
+
+        .search-submit-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            height: 55px;
+            width: 55px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+            justify-self: center;
+        }
+
+        .search-submit-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- DASHBOARD SECTIONS --- */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .section-title a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Destination Cards Grid */
+        .grid-destinations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .badge.domestic {
+            background: linear-gradient(135deg, #ff9933, #138808);
+        }
+
+        .badge.international {
+            background: #1e293b;
+        }
+
+        .card-content {
+            padding: 1.25rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .card-rating {
+            color: #ffb800;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .card-location {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .card-footer {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .price span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .book-btn {
+            background: var(--accent-light);
+            color: var(--accent-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .book-btn:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            aside { width: 80px; padding: 2rem 0.5rem; align-items: center;}
+            .logo span, .nav-links span { display: none; }
+            main { margin-left: 80px; width: calc(100% - 80px); padding: 2rem; }
+            .search-form { grid-template-columns: 1fr; }
+            .input-group { border-right: none; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div class="logo">
+            <i class="fa-solid fa-compass"></i> <span>Roamify</span>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="#"><i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span></a></li>
+            <li><a href="#"><i class="fa-solid fa-passport"></i> <span>Bookings</span></a></li>
+            <li><a href="#"><i class="fa-solid fa-heart"></i> <span>Favorites</span></a></li>
+            <li><a href="#"><i class="fa-solid fa-wallet"></i> <span>Wallet</span></a></li>
+            <li><a href="#"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <header>
+            <div class="welcome-text">
+                <h1>Where to next, Explorer?</h1>
+                <p style="color: var(--text-muted); margin-top: 4px;">Discover deals on Indian hidden gems and Global wanders.</p>
+            </div>
+            <div class="user-profile">
+                <i class="fa-regular fa-bell fa-lg" style="color: var(--text-muted); cursor: pointer;"></i>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User Avatar">
+            </div>
+        </header>
+
+        <section class="search-container">
+            <div class="scope-toggle">
+                <button class="scope-btn active india-mode" id="btn-india" onclick="toggleScope('india')">
+                    🇮🇳 India Special
+                </button>
+                <button class="scope-btn" id="btn-global" onclick="toggleScope('global')">
+                    🌐 International
+                </button>
+            </div>
+
+            <div class="search-form">
+                <div class="input-group">
+                    <label><i class="fa-solid fa-location-dot"></i> Destination</label>
+                    <select id="destination-select">
+                        </select>
+                </div>
+                <div class="input-group">
+                    <label><i class="fa-solid fa-calendar-days"></i> Check In</label>
+                    <input type="date" value="2026-07-10">
+                </div>
+                <div class="input-group">
+                    <label><i class="fa-solid fa-calendar-days"></i> Check Out</label>
+                    <input type="date" value="2026-07-17">
+                </div>
+                <div class="input-group">
+                    <label><i class="fa-solid fa-user-group"></i> Guests</label>
+                    <select>
+                        <option>1 Guest</option>
+                        <option selected>2 Guests</option>
+                        <option>4 Guests</option>
+                    </select>
+                </div>
+                <button class="search-submit-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title">
+                <h2 id="trending-title">Trending in India</h2>
+                <a href="#">View All <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="grid-destinations" id="destinations-grid">
+                </div>
+        </section>
+    </main>
+
+    <script>
+        const destinationsData = {
+            india: [
+                { name: "Kerala Backwaters", location: "Alleppey, India", price: "₹4,500", rating: "4.9", badge: "Domestic", img: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=500&q=80" },
+                { name: "Taj Mahal Luxury Tour", location: "Agra, India", price: "₹3,200", rating: "4.8", badge: "Domestic", img: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=500&q=80" },
+                { name: "Leh Ladakh Pass", location: "Jammu & Kashmir, India", price: "₹8,900", rating: "4.9", badge: "Domestic", img: "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=500&q=80" }
+            ],
+            global: [
+                { name: "Santorini Sunsets", location: "Cyclades, Greece", price: "$180", rating: "4.9", badge: "International", img: "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=500&q=80" },
+                { name: "Kyoto Autumns", location: "Honshu, Japan", price: "$210", rating: "4.7", badge: "International", img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=500&q=80" },
+                { name: "Overwater Bungalows", location: "Bora Bora, Polynesia", price: "$450", rating: "5.0", badge: "International", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" }
+            ]
+        };
+
+        function toggleScope(scope) {
+            const btnIndia = document.getElementById('btn-india');
+            const btnGlobal = document.getElementById('btn-global');
+            const title = document.getElementById('trending-title');
+            
+            // Toggle active classes
+            if(scope === 'india') {
+                btnIndia.classList.add('active', 'india-mode');
+                btnGlobal.classList.remove('active');
+                title.innerText = "Trending in India";
+                renderContent('india');
+            } else {
+                btnGlobal.classList.add('active');
+                btnIndia.classList.remove('active', 'india-mode');
+                title.innerText = "Global Wonders";
+                renderContent('global');
+            }
+        }
+
+        function renderContent(scope) {
+            const select = document.getElementById('destination-select');
+            const grid = document.getElementById('destinations-grid');
+            
+            // Populate Dropdown
+            select.innerHTML = destinationsData[scope].map(place => 
+                `<option value="${place.name}">${place.name}</option>`
+            ).join('');
+
+            // Populate Cards
+            grid.innerHTML = destinationsData[scope].map(place => `
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge ${place.badge.toLowerCase()}">${place.badge}</span>
+                        <img src="${place.img}" alt="${place.name}">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">${place.name}</h3>
+                            <span class="card-rating"><i class="fa-solid fa-star"></i> ${place.rating}</span>
+                        </div>
+                        <div class="card-location">
+                            <i class="fa-solid fa-location-dot"></i> ${place.location}
+                        </div>
+                        <div class="card-footer">
+                            <div class="price">${place.price}<span>/night</span></div>
+                            <button class="book-btn">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initial setup on load
+        window.onload = () => renderContent('india');
+    </script>
+</body>
+</html>
