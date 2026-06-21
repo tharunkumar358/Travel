@@ -37,7 +37,6 @@
             overflow-x: hidden;
         }
 
-        /* --- SIDEBAR --- */
         aside {
             width: 260px;
             background: var(--sidebar-bg);
@@ -83,8 +82,6 @@
             background: var(--accent-light);
             color: var(--accent-color);
         }
-
-        /* --- MAIN CONTENT --- */
         main {
             margin-left: 260px;
             flex-1: 1;
@@ -92,7 +89,6 @@
             padding: 2rem 3rem;
         }
 
-        /* --- HEADER --- */
         header {
             display: flex;
             justify-content: space-between;
@@ -113,8 +109,6 @@
             object-fit: cover;
             border: 2px solid var(--accent-color);
         }
-
-        /* --- SEARCH WIDGET --- */
         .search-container {
             background: var(--card-bg);
             border-radius: var(--radius);
@@ -155,8 +149,6 @@
             background: linear-gradient(135deg, var(--india-orange), var(--india-green));
             color: white;
         }
-
-        /* Search Form Grid */
         .search-form {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) 80px;
@@ -211,8 +203,6 @@
         .search-submit-btn:hover {
             transform: scale(1.05);
         }
-
-        /* --- DASHBOARD SECTIONS --- */
         .section-title {
             display: flex;
             justify-content: space-between;
@@ -354,7 +344,6 @@
             color: white;
         }
 
-        /* Responsive Breakpoints */
         @media (max-width: 992px) {
             aside { width: 80px; padding: 2rem 0.5rem; align-items: center;}
             .logo span, .nav-links span { display: none; }
@@ -505,8 +494,6 @@
                 </div>
             `).join('');
         }
-
-        // Initial setup on load
         window.onload = () => renderContent('india');
     </script>
 </body>
